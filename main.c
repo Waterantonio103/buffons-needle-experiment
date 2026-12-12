@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "lib.h"
+#include "lib/lib.h"
 #include <stdlib.h>
 #include <string.h>
 

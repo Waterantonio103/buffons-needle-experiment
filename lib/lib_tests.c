@@ -1,6 +1,6 @@
 //AI-help (1-8) (as well as learning about UNITY and how to use it for unit tests)
-#include "Unity/src/unity.h"
-#include "Unity/src/unity_internals.h"
+#include "../Unity/src/unity.h"
+#include "../Unity/src/unity_internals.h"
 #include "lib.h"
 #include <math.h>
 #include <stdio.h>
