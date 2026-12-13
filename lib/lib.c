@@ -44,6 +44,10 @@ Grid newGrid(
     return grid;
 }
 
+float pi_approx(float probability, float width, float needle_len) {
+    return (2*needle_len)/(probability*width);
+}
+
 float crossing_probability(int total_crosses, int total_drops) {
     return ((float)total_crosses)/total_drops;
 }

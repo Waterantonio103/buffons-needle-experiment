@@ -1,3 +1,4 @@
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -8,7 +9,7 @@
 #include <unistd.h>
 #include "lib/lib.h"
 
-enum { MAX_PLOTTED_NEEDLES = 500 };
+enum { MAX_PLOTTED_NEEDLES = 10000 };
 
 typedef struct {
     int fd;
@@ -17,6 +18,8 @@ typedef struct {
 
 //inputs : needle length, width of paralines, number of iterations
 //grid size = floorboard_num(default==10) * width
+
+const double PiReal = 3.141592;
 
 void get_inputs(float* length, float* width, int* iterations);
 int pipe_and_run(Grid grid);
@@ -29,15 +32,19 @@ int main() {
 
     float lines[n_line];
     float nd_len = 1.0, width = 1.0;
-    int n_needles = 1000;
+    int n_needles = 100000;
     get_inputs(&nd_len, &width, &n_needles);
-    while(n_needles < 0 || n_needles > 1000000000) {
-        printf("\ninvalid inputs! try again\n\n");
-        n_needles = 1000;
-        get_inputs(&nd_len, &width, &n_needles);
-    }
 
     Grid grid = newGrid(lines, width, n_needles, nd_len);
+    float piApprox = pi_approx(
+        crossing_probability(total_crosses(grid), grid.n_needles), 
+        grid.width, 
+        grid.needle_len
+    );
+    printf("\nRESULTS\n");
+    printf("Approximation of π : %.6f\n", piApprox);
+    printf("Real value of π : %lf\n", PiReal);
+    printf("Approximation error : %lf\n",fabs(piApprox - PiReal));
     return pipe_and_run(grid);
 }
 
@@ -57,7 +64,7 @@ void get_inputs(float* length, float* width, int* iterations) {
     if(*buff!='\n'){*width=atof(buff);}
     memset(buff, 0, sizeof(buff));
 
-    printf("Enter # of needle drops (default=1,000, max=10,000,000): ");
+    printf("Enter # of needle drops (default=1,000,000): ");
     fgets(buff, sizeof(buff), stdin);
     //use atoll for int
     if(*buff!='\n'){*iterations=atoll(buff);}

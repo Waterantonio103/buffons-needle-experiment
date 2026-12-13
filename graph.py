@@ -33,7 +33,8 @@ def main():
     if floorboards:
         axes.hlines(floorboards, 0, width, colors="#59636e", linewidth=1.2)
     if segments:
-        axes.add_collection(LineCollection(segments, colors="#0072b2", linewidths=1.0, alpha=0.45))
+        linewidth = min(1.0, (1_000 / plotted_needles) ** 0.5)
+        axes.add_collection(LineCollection(segments, colors="#0072b2", linewidths=linewidth, alpha=0.45))
 
     axes.autoscale_view()
     axes.set_aspect("equal", adjustable="box")

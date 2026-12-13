@@ -41,6 +41,7 @@ Grid newGrid(
     int count,//number of iterations 
     float needle_len
 );
+float pi_approx(float probability, float width, float needle_len);
 float crossing_probability(int total_crosses, int total_drops);
 int total_crosses(Grid grid);
 int total_crosses_with_callback(Grid grid, void (*on_needle)(Needle, void *), void *context);
