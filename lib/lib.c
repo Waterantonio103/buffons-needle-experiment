@@ -37,7 +37,7 @@ Grid newGrid(
         width,
         lines, 
         n_line,
-        {0},
+        {{{0.0f, 0.0f}, {0.0f, 0.0f}}},
         needle_len,
         count,
     };
@@ -49,6 +49,10 @@ float crossing_probability(int total_crosses, int total_drops) {
 }
 
 int total_crosses(Grid grid) {
+    return total_crosses_with_callback(grid, NULL, NULL);
+}
+
+int total_crosses_with_callback(Grid grid, void (*on_needle)(Needle, void *), void *context) {
     int total_counter = 0;
     for(size_t i = 0; i < grid.n_needles; i++) {
         drop_needle(&grid, grid.dimensions.x, grid.needle_len);
@@ -57,6 +61,8 @@ int total_crosses(Grid grid) {
         if (needle_crosses(Ay, By, grid.width)) {
             total_counter++;
         }
+        if (on_needle != NULL)
+            on_needle(grid.needle, context);
     }
     return total_counter;
 }

@@ -43,6 +43,7 @@ Grid newGrid(
 );
 float crossing_probability(int total_crosses, int total_drops);
 int total_crosses(Grid grid);
+int total_crosses_with_callback(Grid grid, void (*on_needle)(Needle, void *), void *context);
 Needle rand_needle(float sq_dimension, float needle_len);
 
 #endif
