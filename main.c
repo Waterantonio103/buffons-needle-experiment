@@ -36,15 +36,20 @@ int main() {
     get_inputs(&nd_len, &width, &n_needles);
 
     Grid grid = newGrid(lines, width, n_needles, nd_len);
-    float piApprox = pi_approx(
-        crossing_probability(total_crosses(grid), grid.n_needles), 
-        grid.width, 
-        grid.needle_len
-    );
-    printf("\nRESULTS\n");
-    printf("Approximation of π : %.6f\n", piApprox);
-    printf("Real value of π : %lf\n", PiReal);
-    printf("Approximation error : %lf\n",fabs(piApprox - PiReal));
+    float probability = crossing_probability(total_crosses(grid), grid.n_needles);
+    if(probability != 0) {
+    	float piApprox = pi_approx(
+            probability, 
+            grid.width, 
+            grid.needle_len
+    	);
+    	printf("\nRESULTS\n");
+    	printf("Approximation of π : %.6f\n", piApprox);
+    	printf("Real value of π : %lf\n", PiReal);
+    	printf("Approximation error : %lf\n",fabs(piApprox - PiReal));
+    } else {
+	printf("No crosses detected, experiment unsuccessful, try again with different inputs\n");
+    }
     return pipe_and_run(grid);
 }
 
