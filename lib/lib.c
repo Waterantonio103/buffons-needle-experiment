@@ -56,6 +56,7 @@ int total_crosses(Grid grid) {
     return total_crosses_with_callback(grid, NULL, NULL);
 }
 
+//This function was written by AI, part of piping to python script
 int total_crosses_with_callback(Grid grid, void (*on_needle)(Needle, void *), void *context) {
     int total_counter = 0;
     for(size_t i = 0; i < grid.n_needles; i++) {
