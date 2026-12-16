@@ -1,3 +1,6 @@
+#Tutorials on https://matplotlib.org/ used as help/inspiration
+#AI used as helper for piping
+
 import sys
 from array import array
 from struct import Struct
