@@ -13,15 +13,15 @@ enum { MAX_PLOTTED_NEEDLES = 10000 };
 
 typedef struct {
     int fd;
-    size_t remaining;
+    long long remaining;
 } NeedlePlot;
 
 //inputs : needle length, width of paralines, number of iterations
 //grid size = floorboard_num(default==10) * width
 
-const double PiReal = 3.141592;
+const double PiReal = 3.14159265358979323;
 
-void get_inputs(float* length, float* width, int* iterations);
+void get_inputs(double* length, double* width, long long* iterations);
 int pipe_and_run(Grid grid);
 static void write_pipe(int fd, const void *data, size_t remaining);
 static void send_needle(Needle needle, void *context);
@@ -30,15 +30,15 @@ int main() {
     //get random seed based on time for rng gen
     rng_seeder();
 
-    float lines[n_line];
-    float nd_len = 1.0, width = 1.0;
-    int n_needles = 100000;
+    double lines[n_line];
+    double nd_len = 1.0, width = 1.0;
+    long long n_needles = 100000;
     get_inputs(&nd_len, &width, &n_needles);
 
     Grid grid = newGrid(lines, width, n_needles, nd_len);
-    float probability = crossing_probability(total_crosses(grid), grid.n_needles);
+    double probability = crossing_probability(total_crosses(grid), grid.n_needles);
     if(probability != 0) {
-    	float piApprox = pi_approx(
+    	double piApprox = pi_approx(
             probability, 
             grid.width, 
             grid.needle_len
@@ -53,7 +53,7 @@ int main() {
     return pipe_and_run(grid);
 }
 
-void get_inputs(float* length, float* width, int* iterations) {
+void get_inputs(double* length, double* width, long long* iterations) {
     //use ptrs for access to data from main
     //declare buffer for fgets
     char buff[100];
@@ -103,11 +103,11 @@ int pipe_and_run(Grid grid) {
         if (close(pipefd[0]) == -1)  /* Close unused read end */
             err(EXIT_FAILURE, "close");
 
-        size_t plotted = grid.n_needles < MAX_PLOTTED_NEEDLES
+        long long plotted = grid.n_needles < MAX_PLOTTED_NEEDLES
                         ? grid.n_needles : MAX_PLOTTED_NEEDLES;
         NeedlePlot plot = {pipefd[1], plotted};
-        const size_t counts[] = {grid.linesLen, grid.n_needles, plotted};
-        const float dimensions[] = {grid.dimensions.x, grid.dimensions.y};
+        const long long counts[] = {grid.linesLen, grid.n_needles, plotted};
+        const double dimensions[] = {grid.dimensions.x, grid.dimensions.y};
 
         /* Send the counts, grid size, and floorboards before the needles. */
         write_pipe(pipefd[1], counts, sizeof counts);
@@ -151,7 +151,7 @@ static void send_needle(Needle needle, void *context) {
     if (plot->remaining == 0)
         return;
 
-    const float endpoints[] = {
+    const double endpoints[] = {
         needle.endpts.A.x, needle.endpts.A.y,
         needle.endpts.B.x, needle.endpts.B.y,
     };

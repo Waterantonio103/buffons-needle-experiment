@@ -5,11 +5,11 @@
 
 //AI helped with linker issue
 extern const int n_line;
-extern const float sq_dimension;
+extern const double sq_dimension;
 
 typedef struct {
-    float x;
-    float y;
+    double x;
+    double y;
 } Position;
 
 typedef struct {
@@ -23,28 +23,28 @@ typedef struct {
 
 typedef struct {
     Position dimensions;
-    float width;
+    double width;
 
-    float* lines;
+    double* lines;
     size_t linesLen;
 
     Needle needle;
-    float needle_len;
-    size_t n_needles;
+    double needle_len;
+    long long n_needles;
 } Grid ;
 
 void rng_seeder();
-float random_float(float range[2]);
+double random_float(double range[2]);
 Grid newGrid( 
-    float* lines,
-    float width,//width between floorboards
-    int count,//number of iterations 
-    float needle_len
+    double* lines,
+    double width,//width between floorboards
+    long long count,//number of iterations 
+    double needle_len
 );
-float pi_approx(float probability, float width, float needle_len);
-float crossing_probability(int total_crosses, int total_drops);
-int total_crosses(Grid grid);
-int total_crosses_with_callback(Grid grid, void (*on_needle)(Needle, void *), void *context);
-Needle rand_needle(float sq_dimension, float needle_len);
+double pi_approx(double probability, double width, double needle_len);
+double crossing_probability(long long total_crosses, long long total_drops);
+long long total_crosses(Grid grid);
+long long total_crosses_with_callback(Grid grid, void (*on_needle)(Needle, void *), void *context);
+Needle rand_needle(double sq_dimension, double needle_len);
 
 #endif

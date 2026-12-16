@@ -18,7 +18,7 @@ void tearDown(void) {
 
 void test_random_gen(void) {
     rng_seeder();
-    float rand_float = random_float((float[]){-10,10});
+    double rand_float = random_float((double[]){-10,10});
     printf("\n--test_random_gen()--\n");
     printf("rng_float: %f\n", rand_float);
     TEST_ASSERT_TRUE(rand_float>=-10);
@@ -26,20 +26,20 @@ void test_random_gen(void) {
 }
 
 void test_random_needle(void) {
-    float sq_dimension = 10;
-    float needle_len = 1.2;
+    double sq_dimension = 10;
+    double needle_len = 1.2;
     Needle rng_needle = rand_needle(sq_dimension, needle_len);
-    float run_diff = fabsf(rng_needle.endpts.A.x - rng_needle.endpts.B.x);
-    float rise_diff = fabsf(rng_needle.endpts.A.y - rng_needle.endpts.B.y);
-    float distance_squared = ((run_diff*run_diff)+(rise_diff*rise_diff));
-    float needle_len_squared = needle_len * needle_len;
-    float offset = 0.02;
-    float distance = sqrt(distance_squared);
+    double run_diff = fabs(rng_needle.endpts.A.x - rng_needle.endpts.B.x);
+    double rise_diff = fabs(rng_needle.endpts.A.y - rng_needle.endpts.B.y);
+    double distance_squared = ((run_diff*run_diff)+(rise_diff*rise_diff));
+    double needle_len_squared = needle_len * needle_len;
+    double offset = 0.02;
+    double distance = sqrt(distance_squared);
 
-    float Ax = rng_needle.endpts.A.x;
-    float Ay = rng_needle.endpts.A.y;
-    float Bx = rng_needle.endpts.B.x;
-    float By = rng_needle.endpts.B.y;
+    double Ax = rng_needle.endpts.A.x;
+    double Ay = rng_needle.endpts.A.y;
+    double Bx = rng_needle.endpts.B.x;
+    double By = rng_needle.endpts.B.y;
 
     //check to see that not both coords are = at the same time (would mean A = B)
     TEST_ASSERT_TRUE(
@@ -73,25 +73,25 @@ void test_random_needle(void) {
 } 
 
 void test_needle_drop(void) {
-    size_t count = 100000000;
-    float width = 1.5f;
-    float needle_len = width;
-    float lines[n_line];
+    long long count = 100000000;
+    double width = 1.5f;
+    double needle_len = width;
+    double lines[n_line];
 
     srand(42);
     Grid grid = newGrid(lines, width, count, needle_len);
-    int n_cross = total_crosses(grid);
-    float calculated_prob = crossing_probability(n_cross, count);
+    long long n_cross = total_crosses(grid);
+    double calculated_prob = crossing_probability(n_cross, count);
     TEST_ASSERT_FLOAT_WITHIN(0.01f, 0.63662f, calculated_prob);
 
     if(count<=10) {
         printf("\n--test_needle_drop()--\n");
         printf("\n## Needles ##\n");
-        for(int i = 0; i<count; i++) {
-            float Ax = (needles + i)->endpts.A.x;
-            float Ay = (needles + i)->endpts.A.y;
-            float Bx = (needles + i)->endpts.B.x;
-            float By = (needles + i)->endpts.B.y;
+        for(long long i = 0; i<count; i++) {
+            double Ax = (needles + i)->endpts.A.x;
+            double Ay = (needles + i)->endpts.A.y;
+            double Bx = (needles + i)->endpts.B.x;
+            double By = (needles + i)->endpts.B.y;
             printf(
                 "A = (%.2f, %.2f) , B = (%.2f, %.2f)\n",
                 Ax,
@@ -103,7 +103,7 @@ void test_needle_drop(void) {
 
         printf("\n## Grid Lines ##\n");
         for(int i = 0; i<8; i++) {
-            float line_i = *(grid.lines + i);
+            double line_i = *(grid.lines + i);
             printf(
                 "line[%d] : y = %.2f\n",
                 i,
@@ -112,7 +112,7 @@ void test_needle_drop(void) {
         }
     } else {
         printf("\n## Crossing calculations ##\n");
-        printf("Total crosses = %d\n", n_cross);
+        printf("Total crosses = %lld\n", n_cross);
         printf("Calculated probability = %.6f\n", calculated_prob);
     }
 }

@@ -5,8 +5,8 @@ from struct import Struct
 import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
 
-header_format = Struct("@3N2f")
-needle_format = Struct("@4f")
+header_format = Struct("@3q2d")
+needle_format = Struct("@4d")
 
 
 def read_exact(stream, size, description):
@@ -21,7 +21,7 @@ def main():
     header = read_exact(stream, header_format.size, "plot header")
     line_count, total_needles, plotted_needles, width, height = header_format.unpack(header)
 
-    lines = array("f")
+    lines = array("d")
     lines.frombytes(read_exact(stream, line_count * lines.itemsize, "floorboard positions"))
     floorboards = [y for y in lines if 0 < y <= height]
 
